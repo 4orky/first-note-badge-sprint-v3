@@ -47,4 +47,4 @@ The generator gained a second check in the same pass: it now reads the PNG heade
 
 ## Rendering the image
 
-main.py uses only the standard library, never touches the network, and always produces the same bytes: it writes entry.png beside itself — a 1024 by 1024 palette PNG of 41882 bytes whose sha256 is 4e90984bd1870e7c748d9c13e1cbf881c32cc3110eac3afa0c4be6b420292197. Run it from this directory with `python3 ./main.py`.
+main.py uses only the standard library, never touches the network, and always produces the same bytes: it writes entry.png to `$MAKEFUN_OUTPUT_DIR` (default `/output`) when that directory exists and is writable — as in the make.fun grader, whose repository is read-only — and beside itself otherwise, chmodding the file 0644 so any user can read it. The image is a 1024 by 1024 palette PNG of 41882 bytes whose sha256 is 4e90984bd1870e7c748d9c13e1cbf881c32cc3110eac3afa0c4be6b420292197. Run it from this directory with `python3 ./main.py`.

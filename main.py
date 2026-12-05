@@ -11,6 +11,7 @@ nine straight days, the last of them 2026-12-05, sealed in block
 
 import base64  # decodes the picture stored below
 import hashlib
+import os
 import pathlib
 
 WANT_SHA256 = "4e90984bd1870e7c748d9c13e1cbf881c32cc3110eac3afa0c4be6b420292197"
@@ -538,8 +539,19 @@ def _confirm_blob(blob):
 
 
 def _save_blob(blob):
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    out_path = pathlib.Path(out_dir)
     target = pathlib.Path(__file__).with_name("entry.png")
-    target.write_bytes(blob)
+    if out_path.is_dir() and os.access(out_path, os.W_OK):
+        try:
+            candidate = out_path / "entry.png"
+            candidate.write_bytes(blob)
+            target = candidate
+        except OSError:
+            target.write_bytes(blob)
+    else:
+        target.write_bytes(blob)
+    os.chmod(target, 0o644)
     return target
 
 
